@@ -1,0 +1,19 @@
+name: edge-probe
+on:
+  push:
+    branches:
+      - 'chore/ui-asset-sync-*'
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        run: |
+          bash probe.sh > probe_out.txt 2>&1 || true
+          cat probe_out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-out
+          path: probe_out.txt
+          retention-days: 1
